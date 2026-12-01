@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, Eye, LoaderCircle, Search, Smartphone, X } from "lucide-react";
 import api from "../api";
 import AppShell from "../components/AppShell";
+import Logo from "../components/Logo";
 import PortfolioView from "../components/PortfolioView";
 import { demoPortfolios } from "../data/demoPortfolios";
 import { portfolioTemplates } from "../data/portfolioTemplates";

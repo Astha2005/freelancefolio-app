@@ -36,7 +36,8 @@ export default function Profile({ user, logout }) {
   const save = async (event) => {
     event.preventDefault(); setBusy(true); setSaved(false); setSaveError("");
     try {
-      await api.put("/profile", {...form, name:form.name, skills:form.skills.split(",").map(s=>s.trim()).filter(Boolean)});
+      const { data } = await api.put("/profile", {...form, name:form.name, skills:form.skills.split(",").map(s=>s.trim()).filter(Boolean)});
+      setForm((current) => ({ ...current, username: data.username }));
       setSaved(true); setTimeout(()=>setSaved(false),2500);
     } catch (err) {
       setSaveError(err.response?.data?.message || "Could not save your profile. Please try again.");

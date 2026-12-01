@@ -213,11 +213,11 @@ export default function PortfolioView({ portfolio, projects = [], username, prev
   return (
     <main className={`portfolio-view ${templateClasses}`} style={{ "--accent": portfolio.theme?.accent || "#b8664e", "--folio-bg": portfolio.theme?.background || "#f6f3eb" }}>
       {demo && <div className="demo-banner"><span>DEMO PROFILE</span><span>{portfolio.demoLabel || "Fictional portfolio content, created for product demonstration."}</span><a href="/demo-portfolios">Explore all examples <ArrowUpRight size={13}/></a></div>}
-      {!preview && <header className="folio-topbar"><a className="folio-wordmark" href="/">folio<span>.</span></a><span>Independent portfolio</span><a className="folio-contact" href={`mailto:${portfolio.contactInformation?.email || ""}`}>Let’s talk <ArrowUpRight size={15} /></a></header>}
+      {!preview && <header className="folio-topbar"><a className="folio-wordmark" href="/">folio<span>.</span></a><span>Independent portfolio</span>{portfolio.contactInformation?.email && <a className="folio-contact" href={`mailto:${portfolio.contactInformation.email}`}>Let’s talk <ArrowUpRight size={15} /></a>}</header>}
       <div className="folio-content">
         <Layout portfolio={portfolio} projects={projects} username={username} />
       </div>
-      {!preview && <footer className="folio-footer"><div><strong>{portfolio.name || username}</strong><span>{portfolio.headline || "Independent professional"}</span></div><a href={`mailto:${portfolio.contactInformation?.email || ""}`}>Start a conversation <ArrowUpRight size={15} /></a><small>Made with FreelanceFolio</small></footer>}
+      {!preview && <footer className="folio-footer"><div><strong>{portfolio.name || username}</strong><span>{portfolio.headline || "Independent professional"}</span></div>{portfolio.contactInformation?.email && <a href={`mailto:${portfolio.contactInformation.email}`}>Start a conversation <ArrowUpRight size={15} /></a>}<small>Made with FreelanceFolio</small></footer>}
     </main>
   );
 }

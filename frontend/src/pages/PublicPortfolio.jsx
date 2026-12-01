@@ -13,7 +13,11 @@ export default function PublicPortfolio() {
     setData(null);
     setError("");
     api.get(`/portfolio/${username}`)
-      .then(({ data: result }) => { if (active) setData(result); })
+      .then(({ data: result }) => {
+        if (!active) return;
+        const name = result.portfolio?.name || result.user?.name || "";
+        setData({ ...result, portfolio: { ...result.portfolio, name } });
+      })
       .catch((err) => { if (active) setError(err.response?.data?.message || "Could not load this portfolio"); });
     return () => { active = false; };
   }, [username]);
