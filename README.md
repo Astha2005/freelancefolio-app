@@ -28,17 +28,18 @@ Browse the template gallery at `/templates` to preview desktop and mobile layout
    - `npm.cmd run dev`
 5. Open `http://localhost:5173`.
 
-## Deploy to Netlify and Render
+## Deploy to Render
 
-The repository includes `netlify.toml` and `render.yaml` for the frontend and API.
+The root `render.yaml` Blueprint deploys both the API and React frontend.
 
 1. Create a MongoDB Atlas database and copy its connection string.
-2. Deploy the API on Render using the repository's `render.yaml` Blueprint. Set `MONGODB_URI` to the Atlas connection string and `CLIENT_URL` to the Netlify site URL. Render generates `JWT_SECRET`.
-3. Import the same repository into Netlify. The Netlify configuration builds the app from `frontend`.
-4. In Netlify, set `VITE_API_URL` to the Render API URL followed by `/api` (for example, `https://freelancefolio-api.onrender.com/api`), then redeploy.
-5. In Render, set `CLIENT_URL` to the Netlify site origin (for example, `https://your-site.netlify.app`) and redeploy the API.
+2. In Render, create a new Blueprint from this repository and select the `main` branch.
+3. When prompted, set `MONGODB_URI` to the Atlas connection string. Render generates `JWT_SECRET` and connects the frontend and API URLs automatically.
+4. Deploy the Blueprint. Use the `freelancefolio-web` URL for the app; the API is deployed separately as `freelancefolio-api`.
 
-Keep these values in the hosting providers' environment settings; do not commit `.env` files or production secrets. The API's uploaded files use local disk storage, so files uploaded to a free Render instance are not guaranteed to persist across restarts or redeploys.
+Keep the database connection string in Render's environment settings; do not commit it or any production secrets. The API stores uploaded images on local disk, so images uploaded to a free Render instance are not guaranteed to persist across restarts or redeploys.
+
+The frontend can also be hosted on Netlify using `netlify.toml`. Set `VITE_API_URL` there to the Render API URL; the frontend adds `/api` automatically if it is not included.
 
 ## API
 
