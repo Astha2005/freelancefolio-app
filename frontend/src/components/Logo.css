@@ -1,0 +1,56 @@
+.logo {
+  gap: 10px;
+}
+
+.logo .logo-mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 0;
+  background: none;
+}
+
+.logo-mark-bg {
+  fill: #18382b;
+}
+
+.logo-mark-symbol {
+  fill: none;
+  stroke: #fbfcf8;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-mark-accent {
+  fill: #d8ed75;
+}
+
+.logo-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 18px;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.logo-wordmark span {
+  font-weight: 600;
+}
+
+.logo-wordmark strong {
+  font-weight: 800;
+}
+
+.logo-light .logo-mark-bg {
+  fill: #d8ed75;
+}
+
+.logo-light .logo-mark-symbol {
+  stroke: #18382b;
+}
+
+.logo-light .logo-mark-accent {
+  fill: #18382b;
+}
