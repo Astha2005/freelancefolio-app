@@ -18,7 +18,9 @@ router.get("/me", auth, async (req, res, next) => {
 
 router.put("/me", auth, async (req, res, next) => {
   try {
-    const portfolio = await Portfolio.findOneAndUpdate({ userId: req.user.id }, req.body, { new: true, runValidators: true });
+    const allowed = ["published", "template", "theme"];
+    const updates = Object.fromEntries(allowed.filter((key) => req.body[key] !== undefined).map((key) => [key, req.body[key]]));
+    const portfolio = await Portfolio.findOneAndUpdate({ userId: req.user.id }, { $set: updates }, { new: true, runValidators: true });
     if (!portfolio) return res.status(404).json({ message: "Portfolio not found" });
     res.json(portfolio);
   } catch (error) {
