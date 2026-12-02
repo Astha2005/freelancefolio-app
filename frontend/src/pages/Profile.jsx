@@ -5,6 +5,11 @@ import AppShell from "../components/AppShell";
 
 const empty = { name:"", username:"", headline:"", bio:"", profileImage:"", skills:"", education:[{degree:"", institution:"", year:""}], experience:[{role:"", company:"", period:"", description:""}], location:"", contactInformation:{email:"",phone:""}, socialLinks:{website:"",linkedin:"",github:"",twitter:""} };
 
+function defaultUsername(name, userId) {
+  const base = (name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "portfolio";
+  return `${base}-${userId?.slice(-6) || "user"}`;
+}
+
 export default function Profile({ user, logout }) {
   const [form, setForm] = useState(empty);
   const [busy, setBusy] = useState(false);
@@ -15,9 +20,9 @@ export default function Profile({ user, logout }) {
   const [saveError, setSaveError] = useState("");
   useEffect(() => {
     api.get("/profile")
-      .then(({data}) => setForm({...empty, ...data, skills:data.skills?.join(", ") || "", education:data.education?.length ? data.education : empty.education, experience:data.experience?.length ? data.experience : empty.experience, contactInformation:{...empty.contactInformation,...data.contactInformation}, socialLinks:{...empty.socialLinks,...data.socialLinks}}))
+      .then(({data}) => setForm({...empty, ...data, username:data.username || defaultUsername(data.name || user.name, user.id), skills:data.skills?.join(", ") || "", education:data.education?.length ? data.education : empty.education, experience:data.experience?.length ? data.experience : empty.experience, contactInformation:{...empty.contactInformation,...data.contactInformation}, socialLinks:{...empty.socialLinks,...data.socialLinks}}))
       .catch((err) => setLoadError(err.response?.data?.message || "Could not load your profile. Refresh to try again."));
-  }, []);
+  }, [user.id, user.name]);
 
   const updateArray = (key, index, field, value) => setForm({...form,[key]:form[key].map((item,i) => i === index ? {...item,[field]:value} : item)});
   const uploadImage = async (event) => {
@@ -36,8 +41,8 @@ export default function Profile({ user, logout }) {
   const save = async (event) => {
     event.preventDefault(); setBusy(true); setSaved(false); setSaveError("");
     try {
-      const { data } = await api.put("/profile", {...form, name:form.name, skills:form.skills.split(",").map(s=>s.trim()).filter(Boolean)});
-      setForm((current) => ({ ...current, username: data.username }));
+      const { data } = await api.put("/profile", {...form, username:form.username || defaultUsername(form.name || user.name, user.id), name:form.name, skills:form.skills.split(",").map(s=>s.trim()).filter(Boolean)});
+      setForm((current) => ({ ...current, username: data.username || current.username }));
       setSaved(true); setTimeout(()=>setSaved(false),2500);
     } catch (err) {
       setSaveError(err.response?.data?.message || "Could not save your profile. Please try again.");
